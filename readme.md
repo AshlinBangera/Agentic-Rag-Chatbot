@@ -1,71 +1,50 @@
-<h1>Build a local RAG with Ollama</h1>
+<h1>⚡ Agentic RAG Chatbot (Local RAG with Ollama)</h1>
 
-<h2>Watch the full tutorial on my YouTube Channel</h2>
-<div>
+This project is a fully local **Retrieval-Augmented Generation (RAG)** chatbot powered by **Ollama**, **LangChain**, and **Bright Data Scraper API**.  
+It scrapes data, chunks text, generates embeddings, stores them in a local vector database (Chroma), and exposes a chatbot interface using Streamlit.
+
+> 🔍 This implementation is adapted and customized from the tutorial by **Thomas Janssen (Tom’s Tech Academy)**, with additional improvements and modifications for my own learning, experimentation, and use cases.
+
+---
+
+## 📺 Original Tutorial Credit
+
+I built this project by following and extending the tutorial from:
 
 <a href="https://youtu.be/c5jHhMXmXyo">
-    <img src="thumbnail_small.png" alt="Thomas Janssen Youtube" width="200"/>
+  <img src="thumbnail_small.png" alt="Tom's Tech Academy YouTube Tutorial" width="220"/>
 </a>
-</div>
 
-<h2>Prerequisites</h2>
-<ul>
-  <li>Python 3.11+</li>
-</ul>
+Full credit to **Thomas Janssen** for the foundation of this project.
 
-<h2>Installation</h2>
-<h3>1. Clone the repository:</h3>
+---
 
-```
-git clone https://github.com/ThomasJanssen-tech/Local-RAG-with-Ollama
-cd Local-RAG-With-Ollama
-```
+## 🚀 Features
 
-<h3>2. Create a virtual environment</h3>
+- Completely **local** RAG pipeline  
+- Uses **Ollama** models (Llama 3.2, QMistral, etc.)  
+- Scrapes live data using **Bright Data**  
+- Generates embeddings using **OllamaEmbeddings**  
+- Uses **ChromaDB** as vector store  
+- Streamlit chatbot UI  
+- Modular scripts: scraping → chunking → embeddings → chatbot  
+- Easily customizable for new websites, PDFs, or any knowledge base  
 
-```
-python -m venv venv
-```
+---
 
-<h3>3. Activate the virtual environment</h3>
+## 🛠️ Prerequisites
 
-```
-venv\Scripts\Activate
-(or on Mac): source venv/bin/activate
-```
+- **Python 3.11+**  
+- **Ollama installed**  
+- **Bright Data API key** (for scraping step)  
+- (Optional) OpenAI / Anthropic API keys if expanding to cloud LLMs  
 
-<h3>4. Install libraries</h3>
+---
 
-```
-pip install -r requirements.txt
-```
+## 📦 Installation
 
-<h3>5. Add Bright Data API Key</h3>
-<ul>
-<li>Get your $15 Bright Data credits: https://brdta.com/tomstechacademy</li>
-<li>Rename the .env.example file to .env</li>
-<li>Add your Bright Data API key</li>
-<li><i>If you want to use ChatGPT or Anthropic models, add an API key (not required for Ollama)</i></li>
-</ul>
+### 1. Clone your repository
 
-<h2>Executing the scripts</h2>
-
-- Open a terminal in VS Code
-
-- Execute the following command:
-
-```
-python run 1_scraping_wikipedia.py
-python run 2_chunking_embedding_ingestion.py
-streamlit run 3_chatbot.py
-```
-
-<h2>Further reading</h2>
-<ul>
-<li>https://www.ibm.com/think/topics/vector-embedding</li>
-<li>https://ollama.com/blog/embedding-models</li>
-<li>https://python.langchain.com/docs/integrations/vectorstores/chroma/</li>
-<li>https://python.langchain.com/docs/integrations/text_embedding/ollama/</li>
-<li>https://ollama.com/library/mxbai-embed-large</li>
-<li>https://ollama.com/library/qwen3</li>
-</ul>
+```bash
+git clone https://github.com/AshlinBangera/Agentic-Rag-Chatbot.git
+cd Agentic-Rag-Chatbot
